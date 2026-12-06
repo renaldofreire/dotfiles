@@ -18,6 +18,7 @@ def unfloat_and_normalize(qtile):
     if win and win.floating:
         win.toggle_floating()
     qtile.current_layout.normalize()
+    qtile.spawn("notify-send 'Qtile' 'Layout Resetado e Normalizado'")
 
 
 keys = [
@@ -105,5 +106,5 @@ keys = [
 
     # Power management (i3lock com cor do tema monochrome_slate)
     Key([mod, "control"], "s", lazy.spawn("sh -c 'i3lock -c 0f111a && sleep 1 && systemctl suspend'"), desc="Lock screen and suspend"),
-    Key([mod, "control"], "l", lazy.spawn("i3lock -c 0f111a"), desc="Lock screen"),
+    Key([mod, "shift"], "x", lazy.spawn("i3lock -c 0f111a"), desc="Lock screen"),
 ]

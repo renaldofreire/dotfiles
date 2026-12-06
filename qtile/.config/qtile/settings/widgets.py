@@ -121,23 +121,27 @@ def get_widgets(primary=True):
 
     # Adiciona StatusNotifier apenas na tela principal
     if primary:
-        if QTILE_EXTRAS_AVAILABLE:
-            widgets.append(
-                qe_widget.StatusNotifier(
-                    icon_theme="Papirus-Dark",
-                    icon_size=16,
-                    padding=5,
-                    background=colors["background"],
+        try:
+            if QTILE_EXTRAS_AVAILABLE:
+                widgets.append(
+                    qe_widget.StatusNotifier(
+                        icon_theme="Papirus-Dark",
+                        icon_size=16,
+                        padding=5,
+                        background=colors["background"],
+                    )
                 )
-            )
-        else:
-            widgets.append(
-                widget.StatusNotifier(
-                    icon_theme="Papirus-Dark",
-                    icon_size=16,
-                    padding=5,
-                    background=colors["background"],
+            else:
+                widgets.append(
+                    widget.StatusNotifier(
+                        icon_theme="Papirus-Dark",
+                        icon_size=16,
+                        padding=5,
+                        background=colors["background"],
+                    )
                 )
-            )
+        except Exception:
+            # Silently ignore StatusNotifier errors
+            pass
 
     return widgets
