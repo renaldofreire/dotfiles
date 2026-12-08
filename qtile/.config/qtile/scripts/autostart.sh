@@ -49,7 +49,4 @@ sleep 2
 (sleep 5 && ~/.joplin/Joplin.AppImage) &
 (sleep 6 && strawberry) &
 (sleep 7 && dropbox start) &
-# Monitor watcher - auto-reconfigure Qtile on display changes
-if [ -f ~/.config/qtile/scripts/monitor-watch.sh ]; then
-    nohup ~/.config/qtile/scripts/monitor-watch.sh > /tmp/monitor-watch.log 2>&1 &
-fi
+EOF

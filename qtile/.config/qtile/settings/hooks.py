@@ -6,11 +6,9 @@ import os
 import subprocess
 from libqtile import hook
 
-
 @hook.subscribe.startup_once
 def autostart():
     """Executa script de autostart uma vez na inicialização"""
-    # Define o caminho baseado no diretório atual deste arquivo (settings/hooks.py)
     config_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     script = os.path.join(config_dir, "scripts", "autostart.sh")
 
@@ -54,6 +52,6 @@ def setup_environment():
     if local_bin not in os.environ["PATH"]:
         os.environ["PATH"] = local_bin + os.pathsep + os.environ["PATH"]
 
-
-# Screen change handling is now done by external monitor watcher script
-# (see scripts/monitor-watch.sh) to avoid Qtile 0.37.x screen_change bug
+# screen_change hook DISABLED due to Qtile 0.37.x bug:
+# AttributeError: 'Screen' object has no attribute 'group'
+# Use manual Super+Shift+r or external monitor watcher instead
