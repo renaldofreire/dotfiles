@@ -55,24 +55,5 @@ def setup_environment():
         os.environ["PATH"] = local_bin + os.pathsep + os.environ["PATH"]
 
 
-@hook.subscribe.screen_change
-def reconfigure_screens_on_randr_change(*args, **kwargs):
-    """
-    Reconfigure screens when monitor configuration changes (wake/sleep, plug/unplug).
-    Prevents bars from disappearing when monitor goes to sleep via DPMS.
-    """
-    try:
-        qtile = args[0] if args else kwargs.get("qtile")
-        if qtile:
-            # Use a small delay to let the monitor settle
-            import threading
-            def delayed_reconfigure():
-                import time
-                time.sleep(1.5)
-                try:
-                    qtile.cmd_reconfigure_screens()
-                except Exception:
-                    pass
-            threading.Thread(target=delayed_reconfigure, daemon=True).start()
-    except Exception:
-        pass
+# Screen change handling is now done by external monitor watcher script
+# (see scripts/monitor-watch.sh) to avoid Qtile 0.37.x screen_change bug
