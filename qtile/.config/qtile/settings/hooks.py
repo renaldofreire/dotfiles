@@ -56,9 +56,9 @@ def setup_environment():
 
 
 @hook.subscribe.screen_change
-def restart_on_randr_change(*args, **kwargs):
+def reconfigure_screens_on_randr_change(*args, **kwargs):
     """
-    Restart Qtile when monitor configuration changes (wake/sleep, plug/unplug).
+    Reconfigure screens when monitor configuration changes (wake/sleep, plug/unplug).
     Prevents bars from disappearing when monitor goes to sleep via DPMS.
     """
     try:
@@ -66,13 +66,13 @@ def restart_on_randr_change(*args, **kwargs):
         if qtile:
             # Use a small delay to let the monitor settle
             import threading
-            def delayed_restart():
+            def delayed_reconfigure():
                 import time
-                time.sleep(1)
+                time.sleep(1.5)
                 try:
-                    qtile.cmd_restart()
+                    qtile.cmd_reconfigure_screens()
                 except Exception:
                     pass
-            threading.Thread(target=delayed_restart, daemon=True).start()
+            threading.Thread(target=delayed_reconfigure, daemon=True).start()
     except Exception:
         pass
