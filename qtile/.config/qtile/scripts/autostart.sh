@@ -49,4 +49,3 @@ sleep 2
 (sleep 5 && ~/.joplin/Joplin.AppImage) &
 (sleep 6 && strawberry) &
 (sleep 7 && dropbox start) &
-EOF

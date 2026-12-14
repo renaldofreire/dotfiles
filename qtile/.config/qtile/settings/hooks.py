@@ -4,11 +4,14 @@ Hooks and Callbacks
 
 import os
 import subprocess
-from libqtile import hook
+from libqtile import hook, qtile
+from libqtile.log_utils import logger
+
 
 @hook.subscribe.startup_once
 def autostart():
     """Executa script de autostart uma vez na inicialização"""
+    # Define o caminho baseado no diretório atual deste arquivo (settings/hooks.py)
     config_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     script = os.path.join(config_dir, "scripts", "autostart.sh")
 
@@ -52,6 +55,27 @@ def setup_environment():
     if local_bin not in os.environ["PATH"]:
         os.environ["PATH"] = local_bin + os.pathsep + os.environ["PATH"]
 
-# screen_change hook DISABLED due to Qtile 0.37.x bug:
-# AttributeError: 'Screen' object has no attribute 'group'
-# Use manual Super+Shift+r or external monitor watcher instead
+
+@hook.subscribe.screen_change
+def refresh_outputs(event):
+    """Preserva a tela e a barra quando o DisplayPort fica sem saída ativa."""
+    outputs = qtile.get_output_info()
+    if not outputs or any(o.rect.width <= 0 or o.rect.height <= 0 for o in outputs):
+        return
+
+    # Qtile 0.37 cria uma Screen sem grupo se processar zero saídas.
+    # Ao voltar à mesma geometria, basta redesenhar a barra existente.
+    if len(outputs) == len(qtile.screens) == 1:
+        screen = qtile.screens[0]
+        rect = outputs[0].rect
+        if not hasattr(screen, "group"):
+            logger.warning("Qtile sem grupo ativo ao reconectar o monitor")
+            return
+        if (screen.x, screen.y, screen.width, screen.height) == (
+            rect.x, rect.y, rect.width, rect.height
+        ) and getattr(screen.output, "port", None) == outputs[0].port:
+            if screen.top and screen.top.window:
+                screen.top.draw()
+            return
+
+    qtile.reconfigure_screens()
