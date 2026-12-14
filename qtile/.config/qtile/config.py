@@ -18,7 +18,9 @@ bring_front_click = False
 cursor_warp = False
 auto_fullscreen = True
 focus_on_window_activation = "smart"
-reconfigure_screens = True
+# O hook em settings/hooks.py filtra as desconexões transitórias do XRandR.
+reconfigure_screens = False
+screen_change_debounce_timeout = 1
 auto_minimize = True
 wl_input_rules = None
 wmname = "LG3D"

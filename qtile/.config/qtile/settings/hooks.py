@@ -4,7 +4,8 @@ Hooks and Callbacks
 
 import os
 import subprocess
-from libqtile import hook
+from libqtile import hook, qtile
+from libqtile.log_utils import logger
 
 
 @hook.subscribe.startup_once
@@ -56,12 +57,25 @@ def setup_environment():
 
 
 @hook.subscribe.screen_change
-def restart_bar_on_randr_change(qtile, ev):
-    """
-    Restart bars when monitor configuration changes (wake/sleep, plug/unplug).
-    Prevents bars from disappearing when monitor goes to sleep via DPMS.
-    """
-    try:
-        qtile.cmd_restart()
-    except Exception:
-        pass
+def refresh_outputs(event):
+    """Preserva a tela e a barra quando o DisplayPort fica sem saída ativa."""
+    outputs = qtile.get_output_info()
+    if not outputs or any(o.rect.width <= 0 or o.rect.height <= 0 for o in outputs):
+        return
+
+    # Qtile 0.37 cria uma Screen sem grupo se processar zero saídas.
+    # Ao voltar à mesma geometria, basta redesenhar a barra existente.
+    if len(outputs) == len(qtile.screens) == 1:
+        screen = qtile.screens[0]
+        rect = outputs[0].rect
+        if not hasattr(screen, "group"):
+            logger.warning("Qtile sem grupo ativo ao reconectar o monitor")
+            return
+        if (screen.x, screen.y, screen.width, screen.height) == (
+            rect.x, rect.y, rect.width, rect.height
+        ) and getattr(screen.output, "port", None) == outputs[0].port:
+            if screen.top and screen.top.window:
+                screen.top.draw()
+            return
+
+    qtile.reconfigure_screens()
