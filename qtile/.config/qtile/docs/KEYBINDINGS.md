@@ -40,3 +40,16 @@
 
 ---
 *Manual atualizado em 23/11/2026. Verifique `docs/MANUAL.md` para detalhes avançados.*
+
+## Mouse na barra do Qtile
+
+| Widget | Esquerdo | Direito |
+|---|---|---|
+| ☰ | Aplicativos | Comandos |
+| Título da janela | Alternar janelas pelo Rofi | — |
+| CPU, gráfico ou memória | Gerenciador de tarefas do XFCE | btop |
+| Data e hora | Calendário de três meses | Energia do XFCE |
+| Volume | Silenciar ou reativar | Controle de áudio |
+| Variety e rede | Menu do aplicativo | Menu do aplicativo |
+
+Use a roda sobre o volume para ajustá-lo ou sobre os grupos para navegar entre eles.

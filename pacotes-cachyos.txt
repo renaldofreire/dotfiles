@@ -1,6 +1,7 @@
 alacritty
 alsa-utils
 bat
+btop
 cachyos-qtile-settings
 curl
 eza
@@ -15,6 +16,7 @@ git
 glib2
 gnome-keyring
 gvfs-smb
+libdbusmenu-gtk3
 libnotify
 libpulse
 make
@@ -28,11 +30,13 @@ nodejs
 npm
 pacman-contrib
 papirus-icon-theme
+pavucontrol
 picom
 pipewire-pulse
 polkit-gnome
 python
 python-dbus-fast
+python-gobject
 python-pip
 python-psutil
 python-pyxdg
@@ -55,6 +59,7 @@ tree-sitter-cli
 ttf-jetbrains-mono-nerd
 ttf-ubuntu-nerd
 unzip
+util-linux
 variety
 wired
 wireplumber
@@ -64,6 +69,7 @@ xdg-desktop-portal-gtk
 xdg-utils
 xfce4-power-manager
 xfce4-screensaver
+xfce4-taskmanager
 xfconf
 xorg-server
 xorg-xauth

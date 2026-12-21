@@ -1,0 +1,39 @@
+#!/usr/bin/python
+"""Show an indicator's exported GTK menu at the pointer."""
+import sys
+import gi
+gi.require_version("Gtk", "3.0")
+gi.require_version("DbusmenuGtk3", "0.4")
+from gi.repository import Gio, GLib, Gtk, DbusmenuGtk3
+
+service, path = sys.argv[1:]
+bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+for interface in ("org.kde.StatusNotifierItem", "org.freedesktop.StatusNotifierItem"):
+    try:
+        location, = bus.call_sync(service, path, "org.freedesktop.DBus.Properties",
+            "Get", GLib.Variant("(ss)", (interface, "Menu")), None,
+            Gio.DBusCallFlags.NONE, 1500, None).unpack()
+        if location and location != "/":
+            break
+    except GLib.Error:
+        continue
+else:
+    sys.exit(1)
+
+menu = DbusmenuGtk3.Menu.new(service, location)
+menu.connect("deactivate", lambda *_: Gtk.main_quit())
+attempts = 0
+
+def show_menu():
+    global attempts
+    attempts += 1
+    if not menu.get_children():
+        if attempts >= 60:
+            Gtk.main_quit()
+            return False
+        return True
+    menu.popup(None, None, None, None, 0, Gtk.get_current_event_time())
+    return False
+
+GLib.timeout_add(30, show_menu)
+Gtk.main()
