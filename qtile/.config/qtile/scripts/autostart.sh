@@ -13,6 +13,13 @@ gnome-keyring-daemon --start >/dev/null
 start_once picom --config "$HOME/.config/qtile/scripts/picom.conf"
 start_once nm-applet --sm-disable --indicator
 start_once wired
+# Restore the saved image before Variety resumes its rotation schedule.
+if [ -x "$HOME/.local/bin/variety-current" ]; then
+    wallpaper=$("$HOME/.local/bin/variety-current")
+    if [ -f "$wallpaper" ]; then
+        feh --no-fehbg --bg-fill "$wallpaper"
+    fi
+fi
 start_once variety
 xset r rate 300 50
 xfce4-screensaver &

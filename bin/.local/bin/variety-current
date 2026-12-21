@@ -1,0 +1,16 @@
+#!/bin/sh
+case "${XDG_CURRENT_DESKTOP:-${XDG_SESSION_DESKTOP:-}}" in
+    Qtile|qtile|qtile-generic)
+        saved="$HOME/.config/variety/wallpaper/wallpaper.jpg.txt"
+        if [ -r "$saved" ]; then
+            image=$(cat "$saved")
+            if [ -f "$image" ] && [ -r "$image" ]; then
+                printf '%s\n' "$image"
+                exit 0
+            fi
+        fi
+        fallback="$HOME/.config/qtile/Wallpaper/Skyscraper.png"
+        if [ -r "$fallback" ]; then printf '%s\n' "$fallback"; fi
+        ;;
+    *) exec "$HOME/.config/variety/scripts/get_wallpaper" ;;
+esac

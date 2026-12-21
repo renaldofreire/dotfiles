@@ -38,3 +38,7 @@ qtile check -c ~/.config/qtile/config.py
 ```
 
 Para remover os links gerenciados execute `./install.sh --remove`. Confira os caminhos e recoloque os arquivos desejados da pasta de backup sem sobrescrever alterações posteriores. Os pacotes permanecem instalados. Mantenha uma cópia independente dos dados pessoais antes de reinstalar o sistema.
+
+## Papel de parede no Qtile
+
+Após abrir o Variety pela primeira vez, encerre-o com `variety --quit` e defina `get_wallpaper_script = ~/.local/bin/variety-current` em `~/.config/variety/variety.conf`. Abra o Variety novamente e escolha uma imagem. No login do Qtile, o Feh reaplica a última imagem registrada antes de o Variety retomar a rotação. No XFCE, o leitor usa o script original do Variety.
