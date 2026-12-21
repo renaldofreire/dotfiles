@@ -6,13 +6,13 @@ mode=${1:---check}
 case "$mode" in
   --packages)
     source /etc/os-release
-    [[ $ID == arch ]] || { echo "Instalação de pacotes exclusiva do Arch Linux."; exit 1; }
-    mapfile -t packages < pacotes-arch.txt
+    [[ $ID == cachyos ]] || { echo "Instalação de pacotes para CachyOS."; exit 1; }
+    mapfile -t packages < pacotes-cachyos.txt
     exec sudo pacman -Syu --needed "${packages[@]}" ;;
   --check|--apply|--remove) ;;
   *) echo "Use --packages, --check, --apply ou --remove"; exit 2 ;;
 esac
-modules=(alacritty bashrc bin flameshot galculator mpv nvim picom portal qtile rofi starship tmux zshrc)
+modules=(alacritty bashrc bin flameshot galculator mpv nvim picom portal qt-theme qtile rofi starship tmux zshrc)
 args=(-d "$PWD" -t "$HOME" --ignore='^(docs|TMUX_CHEATSHEET\.md)$')
 if [[ $mode == --remove ]]; then
     exec stow -Dv "${args[@]}" "${modules[@]}"

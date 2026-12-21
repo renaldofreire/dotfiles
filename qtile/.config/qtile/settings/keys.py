@@ -104,7 +104,9 @@ keys = [
     Key(["shift"], "F11", lazy.spawn("alacritty -e redshift -O 4400"), desc="Redshift on"),
     Key(["shift"], "F12", lazy.spawn("alacritty -e redshift -x"), desc="Redshift off"),
 
-    # Power management (i3lock com cor do tema monochrome_slate)
-    Key([mod, "control"], "s", lazy.spawn("sh -c 'i3lock -c 0f111a && sleep 1 && systemctl suspend'"), desc="Lock screen and suspend"),
-    Key([mod, "shift"], "x", lazy.spawn("i3lock -c 0f111a"), desc="Lock screen"),
+    # XFCE Screensaver and power management
+    Key([mod, "control"], "s", lazy.spawn(os.path.expanduser("~/.local/bin/qtile-power Suspender")), desc="Bloquear e suspender"),
+    Key([mod, "shift"], "x", lazy.spawn(os.path.expanduser("~/.local/bin/qtile-power Bloquear")), desc="Bloquear"),
+    Key(["control", "mod1"], "l", lazy.spawn(os.path.expanduser("~/.local/bin/qtile-power Bloquear")), desc="Bloquear"),
+    Key([], "XF86PowerOff", lazy.spawn(os.path.expanduser("~/.local/bin/qtile-power menu")), desc="Energia"),
 ]

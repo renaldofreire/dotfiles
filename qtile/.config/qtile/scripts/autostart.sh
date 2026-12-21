@@ -6,19 +6,23 @@ start_once() {
     command -v "$1" >/dev/null || return 0
     pgrep -u "$(id -u)" -x "$1" >/dev/null || "$@" &
 }
-start_once lxpolkit
-start_once picom
-start_once nm-applet --sm-disable --indicator
-start_once dunst
-if [ -x "$HOME/.fehbg" ]; then
-    "$HOME/.fehbg" &
-elif command -v nitrogen >/dev/null && [ -f "$HOME/.config/nitrogen/bg-saved.cfg" ]; then
-    nitrogen --restore &
+if ! pgrep -u "$(id -u)" -f '^/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1( |$)' >/dev/null; then
+    /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
 fi
+gnome-keyring-daemon --start >/dev/null
+if [ -f "$HOME/.config/qtile/scripts/picom.conf" ]; then
+    start_once picom --config "$HOME/.config/qtile/scripts/picom.conf"
+else
+    start_once picom
+fi
+start_once nm-applet --sm-disable --indicator
+start_once wired
+start_once variety
 xset r rate 300 50
-xset s noblank
+xfce4-screensaver &
+xfce4-power-manager &
 (sleep 3 && alacritty) &
 if command -v zen-browser >/dev/null; then (sleep 4 && zen-browser) & fi
 if [ -x "$HOME/.joplin/Joplin.AppImage" ]; then (sleep 5 && "$HOME/.joplin/Joplin.AppImage") & fi
-if command -v strawberry >/dev/null; then (sleep 6 && strawberry) & fi
+if command -v feishin >/dev/null; then (sleep 6 && feishin) & fi
 if command -v dropbox >/dev/null; then (sleep 7 && dropbox start) & fi

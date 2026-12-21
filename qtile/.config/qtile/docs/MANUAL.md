@@ -91,8 +91,8 @@ A configuração segue uma arquitetura modular dentro de `~/.config/qtile/settin
 | **`XF86AudioRaiseVolume`** | `pactl set-sink-volume +5%` | Aumenta o volume do sistema em 5% |
 | **`Shift + F11`** | `redshift -O 4400` | Ativa o filtro de luz azul (temperatura 4400K) |
 | **`Shift + F12`** | `redshift -x` | Desativa o filtro de luz azul |
-| **`Super + Ctrl + l`** | `i3lock -c 0f111a` | Bloqueia a tela com a cor do tema atual |
-| **`Super + Ctrl + s`** | `i3lock + systemctl suspend` | Bloqueia a tela e suspende o sistema |
+| **`Super + Shift + X` ou `Ctrl + Alt + L`** | `qtile-power Bloquear` | Bloqueia a tela pelo XFCE Screensaver |
+| **`Super + Ctrl + s`** | `qtile-power Suspender` | Bloqueia a tela e suspende o sistema |
 | **`Super + Shift + r`** | `reload_config` | Recarrega as configurações do Qtile instantaneamente |
 | **`Super + Shift + q`** | `shutdown` | Encerra a sessão do Qtile |
 
@@ -174,6 +174,6 @@ A barra superior possui altura de 22px com cantos arredondados (`qtile-extras`) 
 
 ## 🔄 Fluxo de Autostart (`scripts/autostart.sh`)
 
-O Qtile exporta o ambiente gráfico para D-Bus e systemd, solicita o portal GTK e inicia lxpolkit, Picom, nm-applet e Dunst se necessário. O chaveiro fica a cargo da sessão de login.
+O Qtile inicia Polkit GNOME, chaveiro, Picom, nm-applet, Wired, XFCE Screensaver e XFCE Power Manager.
 
-O script usa o papel de parede salvo pelo feh ou pelo Nitrogen, ajusta o teclado e inicia Alacritty. Zen Browser, Joplin, Strawberry e Dropbox dependem de instalação prévia. O monitor de armazenamento só exibe dados se o serviço externo mantiver /var/lib/arch-protecao.
+O Variety gerencia o papel de parede. O autostart inicia Alacritty e, quando disponíveis, Zen Browser, Joplin, Feishin e Dropbox.

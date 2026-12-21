@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+action=$1
+if [ "$action" = menu ]; then
+    action=$(printf '%s\n' Cancelar Bloquear Suspender Reiniciar Desligar | rofi -dmenu -no-custom -p Energia) || exit 0
+fi
+case "$action" in
+    Cancelar) exit 0 ;;
+    Reiniciar) exec systemctl reboot ;;
+    Desligar) exec systemctl poweroff ;;
+    Bloquear|Suspender) ;;
+    *) exit 2 ;;
+esac
+screensaver() {
+    gdbus call --session --timeout 5 --dest org.xfce.ScreenSaver --object-path /org/xfce/ScreenSaver --method "org.xfce.ScreenSaver.$1"
+}
+if [ "$(xfconf-query -c xfce4-screensaver -p /lock/enabled)" = true ] && screensaver Lock >/dev/null; then
+    for attempt in $(seq 1 30); do
+        if [ "$(screensaver GetActive)" = '(true,)' ]; then
+            if [ "$action" = Suspender ]; then exec systemctl suspend; fi
+            exit 0
+        fi
+        sleep 0.1
+    done
+fi
+notify-send -u critical Qtile 'Bloqueio indisponível. A suspensão pelo atalho foi cancelada.'
+exit 1

@@ -51,6 +51,7 @@ def position_quick_notes(window):
 def setup_environment():
     """Configura variáveis de ambiente"""
     os.environ.update(EDITOR="nvim", VISUAL="nvim", XDG_CURRENT_DESKTOP="Qtile")
+    os.environ["QT_QPA_PLATFORMTHEME"] = "qt5ct"  # Qt 6 also accepts this plugin key
     home = os.path.expanduser("~")
     local_bin = os.path.join(home, ".local", "bin")
 

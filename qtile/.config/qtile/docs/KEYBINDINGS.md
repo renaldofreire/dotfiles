@@ -33,7 +33,7 @@
 | :--- | :--- | :--- |
 | **`Super + Shift + r`** | `reload_config` | Recarregar Qtile |
 | **`Super + Shift + q`** | `shutdown` | Sair do Qtile |
-| **`Super + Ctrl + l`** | `lock` | Bloquear Tela |
+| **`Super + Shift + X` ou `Ctrl + Alt + L`** | `lock` | Bloquear Tela |
 | **`Super + Ctrl + s`** | `suspend` | Bloquear e Suspender |
 | **`Teclas de Áudio`** | `wpctl` | Controle de Volume (WirePlumber) |
 | **`Shift + F11/F12`** | `redshift` | Filtro de Luz Azul (On/Off) |
