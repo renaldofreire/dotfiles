@@ -6,7 +6,7 @@ set $terminal alacritty -e tmux new-session
 set $rofi_drun rofi -show drun
 set $rofi_run rofi -show run
 set $rofi_window rofi -show window
-set $quick_notes ~/dotfiles/scripts/quick-notes.sh
+set $quick_notes ~/projects/dotfiles/scripts/quick-notes.sh
 
 # ============================================================================
 # BAR - TOP POSITION (only change from default)

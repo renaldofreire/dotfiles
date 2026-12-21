@@ -76,7 +76,7 @@ alias cddown='cd ~/Downloads/'
 alias cdqtile='cd ~/.config/qtile/'
 alias cddoc='cd ~/Documents/'
 alias cdproj='cd ~/projects/'
-alias cddot='cd ~/dotfiles/'
+alias cddot='cd ~/projects/dotfiles/'
 alias cdconf='cd ~/.config/'
 alias cdvim='cd ~/.config/nvim/'
 

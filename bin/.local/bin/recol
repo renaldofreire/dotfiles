@@ -2,6 +2,7 @@
 # Wrapper para o recol com sincronização de componentes de terminal (Alacritty, Neovim, Tmux e bat)
 
 RECOL_BIN="$HOME/.cargo/bin/recol"
+export RECOL_TARGET="${RECOL_TARGET:-alacritty,neovim}"
 
 if [ ! -x "$RECOL_BIN" ]; then
     echo "Erro: Binário recol não encontrado em $RECOL_BIN" >&2
