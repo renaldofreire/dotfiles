@@ -16,3 +16,6 @@
 [submodule "mpv/.config/mpv/scripts/mpv_sponsorblock_minimal"]
 	path = mpv/.config/mpv/scripts/mpv_sponsorblock_minimal
 	url = https://codeberg.org/jouni/mpv_sponsorblock_minimal.git
+[submodule "tmux-yank"]
+	path = tmux/.tmux/plugins/tmux-yank
+	url = https://github.com/tmux-plugins/tmux-yank
