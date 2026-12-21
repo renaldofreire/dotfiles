@@ -9,7 +9,7 @@ from .keys import mod, keys
 
 # Pre-compiled regex patterns for window matching
 TELEGRAM_RE = re.compile(r"^(signal|Telegram|TelegramDesktop|discord|[fF]erdium)$", re.IGNORECASE)
-MEDIA_RE = re.compile(r"^(pocket-casts-linux|strawberry|org\.strawberrymusicplayer\.strawberry|easyeffects)$")
+MEDIA_RE = re.compile(r"^(pocket-casts-linux|feishin|easyeffects)$", re.IGNORECASE)
 MAIL_RE = re.compile(r"^(Mail|thunderbird)$")
 GAMES_RE = re.compile(r"^(net\.retrodeck\.retrodeck|retrodeck|es-de|retroarch|pcsx2|dolphin-emu|duckstation.*|rpcs3|cemu|ryujinx|steam)$", re.IGNORECASE)
 

@@ -1,11 +1,11 @@
 alacritty
 alsa-utils
 bat
+cachyos-qtile-settings
 curl
 eza
 fastfetch
 fd
-feh
 feishin
 ffmpeg
 flameshot
@@ -15,7 +15,6 @@ git
 glib2
 gnome-keyring
 gvfs-smb
-ksnip
 libnotify
 libpulse
 make

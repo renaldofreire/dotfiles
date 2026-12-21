@@ -12,7 +12,7 @@ case "$mode" in
   --check|--apply|--remove) ;;
   *) echo "Use --packages, --check, --apply ou --remove"; exit 2 ;;
 esac
-modules=(alacritty bashrc bin flameshot galculator mpv nvim picom portal qt-theme qtile rofi starship tmux zshrc)
+modules=(alacritty bashrc bin flameshot galculator mpv nvim portal qt-theme qtile rofi starship tmux zshrc)
 args=(-d "$PWD" -t "$HOME" --ignore='^(docs|TMUX_CHEATSHEET\.md)$')
 if [[ $mode == --remove ]]; then
     exec stow -Dv "${args[@]}" "${modules[@]}"

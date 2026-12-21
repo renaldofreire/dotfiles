@@ -10,11 +10,7 @@ if ! pgrep -u "$(id -u)" -f '^/usr/lib/polkit-gnome/polkit-gnome-authentication-
     /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
 fi
 gnome-keyring-daemon --start >/dev/null
-if [ -f "$HOME/.config/qtile/scripts/picom.conf" ]; then
-    start_once picom --config "$HOME/.config/qtile/scripts/picom.conf"
-else
-    start_once picom
-fi
+start_once picom --config "$HOME/.config/qtile/scripts/picom.conf"
 start_once nm-applet --sm-disable --indicator
 start_once wired
 start_once variety

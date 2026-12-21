@@ -4,7 +4,6 @@ Widgets Configuration
 
 from libqtile import widget
 from .colors import colors
-from .storage import storage_status
 
 # Verifica disponibilidade do qtile-extras
 try:
@@ -98,8 +97,6 @@ def get_widgets(primary=True):
             **decoration("powerline"),
         ),
         widget.Sep(linewidth=1, padding=5, foreground=colors["primary"]),
-        widget.GenPollText(func=storage_status, update_interval=60,
-                           foreground=colors["secondary"], padding=4),
         widget.Clock(
             format=" %a, %d/%m - %H:%M",
             foreground=colors["foreground"],

@@ -12,7 +12,7 @@
 | **`Super + n`** | `quick-notes` | Notas rápidas no Neovim |
 | **`Super + Ctrl + w`** | `zen-browser` | Navegador Zen Browser |
 | **`Super + Ctrl + f`** | `alacritty -e nnn` | Gerenciador de Arquivos nnn |
-| **`Print`** | `ksnip -r` | Screenshot (Seleção de área) |
+| **`Print`** | `flameshot gui` | Screenshot (Seleção de área) |
 | **`Super + q`** | `kill` | Fechar janela ativa |
 | **`Super + r`** | `spawncmd` | Prompt de comando nativo |
 

@@ -35,7 +35,7 @@ A configuração segue uma arquitetura modular dentro de `~/.config/qtile/settin
 | **`Super + n`** | `~/.local/bin/quick-notes` | Abre o sistema de notas rápidas no Neovim |
 | **`Super + Ctrl + w`** | `zen-browser` | Abre o navegador Zen Browser |
 | **`Super + Ctrl + f`** | `alacritty -e nnn` | Abre o gerenciador de arquivos `nnn` no Alacritty |
-| **`Print`** | `ksnip -r` | Captura de tela com seleção de área via Ksnip |
+| **`Print`** | `flameshot gui` | Captura de tela com seleção de área via Flameshot |
 | **`Super + r`** | `spawncmd` | Prompt nativo de comandos do Qtile |
 
 ---
@@ -120,7 +120,7 @@ Os aplicativos são direcionados automaticamente para grupos específicos:
 | **`4` - `6`** | Livre | Uso geral |
 | **`7`** | Comunicação | `Telegram`, `Signal`, `Discord`, `Ferdium` |
 | **`8`** | Livre | Uso geral |
-| **`9`** | Mídia & Áudio | `Strawberry`, `EasyEffects`, `Pocket Casts` |
+| **`9`** | Mídia & Áudio | `Feishin`, `EasyEffects`, `Pocket Casts` |
 | **`0`** | E-mail | `Thunderbird`, `Mail` |
 
 ---
@@ -147,7 +147,7 @@ Temas instalados:
 ## 🪟 Regras Especiais de Janelas Flutuantes
 
 As seguintes janelas abrem **sempre em modo flutuante** automaticamente:
-- **`ksnip`** (Janela de captura de tela)
+- **`flameshot`** (Janela de captura de tela)
 - **`QuickNotes` / `quick-notes`** (Notas rápidas)
 - **`galculator`** (Calculadora)
 - **`zenity`** (Diálogos nativos de sistema)

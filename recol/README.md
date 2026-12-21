@@ -1,6 +1,6 @@
-# Recol Integration & Backup
+# Recol Integration
 
-Este diretório contém o backup e a documentação da integração do **Recol** com o ambiente de terminal: **Alacritty**, **Neovim**, **Tmux** e **bat**.
+Este diretório contém a documentação da integração do **Recol** com o ambiente de terminal: **Alacritty**, **Neovim**, **Tmux** e **bat**.
 
 O Qtile permanece isolado e intocado, gerenciando seus temas de forma independente conforme sua configuração original (`monochrome_slate`).
 
@@ -53,8 +53,3 @@ No Neovim:
 :RecolOpen          " Abre o picker interativo em janela flutuante
 :Recol tokyo_night  " Aplica o tema diretamente
 ```
-
-## Arquivos de Backup
-
-- `backup/recol-wrapper.sh`: Cópia do wrapper de sincronização.
-- `backup/recol.lua`: Cópia da integração Lua para Neovim.
