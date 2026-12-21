@@ -11,6 +11,7 @@ from libqtile.log_utils import logger
 @hook.subscribe.startup_once
 def autostart():
     """Executa script de autostart uma vez na inicialização"""
+    setup_environment()
     # Define o caminho baseado no diretório atual deste arquivo (settings/hooks.py)
     config_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     script = os.path.join(config_dir, "scripts", "autostart.sh")
@@ -49,6 +50,7 @@ def position_quick_notes(window):
 @hook.subscribe.startup
 def setup_environment():
     """Configura variáveis de ambiente"""
+    os.environ.update(EDITOR="nvim", VISUAL="nvim", XDG_CURRENT_DESKTOP="Qtile")
     home = os.path.expanduser("~")
     local_bin = os.path.join(home, ".local", "bin")
 

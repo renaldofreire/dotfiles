@@ -10,4 +10,5 @@ export TERMINAL=alacritty
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 PS1='[\u@\h \W]\$ '
-source /home/ref/.task_aliases
+export EDITOR=nvim VISUAL=nvim
+if [[ -r "$HOME/.task_aliases" ]]; then source "$HOME/.task_aliases"; fi

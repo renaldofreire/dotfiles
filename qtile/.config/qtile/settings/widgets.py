@@ -109,7 +109,7 @@ def get_widgets(primary=True):
         widget.Volume(
             fmt="󰕾 {}",
             get_volume_command="pactl get-sink-volume @DEFAULT_SINK@",
-            check_mute_command="pactl get-sink-mute @DEFAULT_SINK@",
+            check_mute_command="env LC_ALL=C pactl get-sink-mute @DEFAULT_SINK@",
             check_mute_string="Mute: yes",
             mute_command="pactl set-sink-mute @DEFAULT_SINK@ toggle",
             volume_up_command="pactl set-sink-volume @DEFAULT_SINK@ +5%",

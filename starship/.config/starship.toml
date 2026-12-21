@@ -1,0 +1,23 @@
+add_newline = true
+
+format = """
+$directory$git_branch$git_status
+$character"""
+
+[directory]
+style = "blue"
+read_only = " 󰌾"
+truncation_length = 3
+truncate_to_repo = false
+
+[character]
+success_symbol = "[❯](purple)"
+error_symbol = "[❯](red)"
+vimcmd_symbol = "[❮](green)"
+
+[git_branch]
+symbol = " "
+style = "purple"
+
+[git_status]
+style = "red"

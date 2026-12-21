@@ -1,49 +1,61 @@
 #!/usr/bin/env bash
-
-# Script de instalação automatizada para Dotfiles (GNU Stow)
-# Este script instala dependências, baixa submodules e aplica as configurações.
-
-set -e
-
-echo "🚀 Iniciando a instalação dos Dotfiles..."
-
-# 1. Verificar/Instalar dependências (focado em Debian/Ubuntu/Arch)
-if command -v apt-get &> /dev/null; then
-    sudo apt-get update
-    sudo apt-get install -y git stow
-elif command -v pacman &> /dev/null; then
-    sudo pacman -Syu --noconfirm git stow
+set -euo pipefail
+cd "$(dirname "$(realpath "$0")")"
+[[ $EUID != 0 && -d "$HOME" && "$HOME" != / ]] || { echo "Use a conta pessoal."; exit 1; }
+mode=${1:---check}
+case "$mode" in
+  --packages)
+    source /etc/os-release
+    [[ $ID == arch ]] || { echo "Instalação de pacotes exclusiva do Arch Linux."; exit 1; }
+    mapfile -t packages < pacotes-arch.txt
+    exec sudo pacman -Syu --needed "${packages[@]}" ;;
+  --check|--apply|--remove) ;;
+  *) echo "Use --packages, --check, --apply ou --remove"; exit 2 ;;
+esac
+modules=(alacritty bashrc bin flameshot galculator mpv nvim picom portal qtile rofi starship tmux zshrc)
+args=(-d "$PWD" -t "$HOME" --ignore='^(docs|TMUX_CHEATSHEET\.md)$')
+if [[ $mode == --remove ]]; then
+    exec stow -Dv "${args[@]}" "${modules[@]}"
 fi
-
-# 2. Inicializar Submodules
-echo "📦 Inicializando Git Submodules..."
-git submodule update --init --recursive
-
-# 3. Aplicar configurações com GNU Stow
-# Lista de pastas para ignorar (que não são pacotes de configuração)
-IGNORE_DIRS=(".git" "docs" ".idea" "memory")
-
-echo "🔗 Criando links simbólicos com GNU Stow..."
-for dir in */; do
-    # Remover a barra final do nome da pasta
-    dir=${dir%/}
-    
-    # Verificar se a pasta deve ser ignorada
-    if [[ " ${IGNORE_DIRS[@]} " =~ " ${dir} " ]]; then
-        continue
-    fi
-
-    echo "   -> Aplicando: $dir"
-    
-    # Tenta aplicar o stow. Se houver conflito com arquivo real, avisa o usuário.
-    if ! stow "$dir" 2>/dev/null; then
-        echo "   ⚠️ Conflito detectado em '$dir'. Removendo arquivo local e tentando novamente..."
-        # Backup simples do arquivo conflitante e remoção
-        stow --adopt "$dir"
-        git checkout -- .
-        stow "$dir"
-    fi
-done
-
-echo "✅ Instalação concluída com sucesso!"
-echo "💡 Dica: Reinicie seu terminal ou recarregue as configurações para ver as mudanças."
+command -v stow >/dev/null
+state=$(git submodule status --recursive)
+if grep -q '^[+U-]' <<<"$state"; then
+    echo "Confira git submodule status --recursive e inicialize os submódulos antes de continuar."
+    exit 1
+fi
+bash -n bashrc/.bashrc
+zsh -n zshrc/.zshrc
+sh -n qtile/.config/qtile/scripts/autostart.sh
+qtile check -c "$PWD/qtile/.config/qtile/config.py"
+# Arquivos de shell padrão do /etc/skel costumam existir no primeiro login.
+backup=
+saved=()
+restore(){
+    local file
+    for file in "${saved[@]}"; do
+        if [[ ! -e "$HOME/$file" && ! -L "$HOME/$file" ]]; then
+            mv -n -- "$backup/$file" "$HOME/$file"
+        fi
+    done
+}
+if [[ $mode == --apply ]]; then
+    # Evita que o Stow faça de ~/.local/bin um link para o repositório inteiro.
+    mkdir -p "$HOME/.config" "$HOME/.local/bin"
+    trap restore EXIT
+    for file in .bashrc .zshrc .tmux.conf; do
+        if [[ -f "$HOME/$file" && ! -L "$HOME/$file" ]]; then
+            if [[ -z $backup ]]; then
+                backup=$(mktemp -d "$HOME/dotfiles-backup.XXXXXXXX")
+                echo "Backup de arquivos anteriores em $backup"
+            fi
+            saved+=("$file")
+            mv -- "$HOME/$file" "$backup/$file"
+        fi
+    done
+fi
+stow -nv "${args[@]}" "${modules[@]}"
+if [[ $mode == --apply ]]; then
+    stow -v "${args[@]}" "${modules[@]}"
+    trap - EXIT
+    echo "Dotfiles instalados em $HOME"
+fi

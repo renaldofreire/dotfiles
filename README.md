@@ -1,26 +1,22 @@
-# My dotfiles 
+# Arch Linux com Qtile e X11
 
-Este repositório contém arquivos de configuração pessoal gerenciados com o GNU Stow.
+Configurações pessoais com GNU Stow, Zsh, tmux, Alacritty, Picom, Rofi, Starship e Neovim. A instalação parte de um Arch Linux já inicializável, com rede, usuário normal e sudo. O instalador não particiona discos, não altera o boot e não escolhe drivers ou gerenciador de login.
 
-## Estrutura
+## Instalação
 
-A organização segue o modelo modular, onde cada diretório na raiz representa um programa ou conjunto de configurações. Dentro de cada pasta, a hierarquia de arquivos replica o caminho relativo ao diretório home do usuário.
+Execute como usuário normal em um Arch novo. Revise a transação do pacman antes de confirmar.
 
-Exemplo de mapeamento:
-- `bashrc/.bashrc` é vinculado a `~/.bashrc`
-- `qtile/.config/qtile/` é vinculado a `~/.config/qtile/`
+```bash
+sudo pacman -Syu --needed git
+git clone --recurse-submodules https://github.com/renaldofreire/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./install.sh --packages
+./install.sh --apply
+./install.sh --check
+```
 
-## Gerenciamento
+No login gráfico escolha **Qtile**. Consulte [MIGRATION.md](MIGRATION.md) para opções de inicialização, conflitos, dependências opcionais e restauração.
 
-O uso do GNU Stow permite criar links simbólicos de forma automatizada, mantendo os arquivos originais centralizados neste repositório para fácil versionamento e backup.
+O comando sem argumentos simula a operação. Somente `--packages` usa sudo. `--apply` guarda arquivos de shell preexistentes e interrompe em conflitos do Stow. Nenhum arquivo de senha, perfil de navegador, chave SSH ou montagem de rede é necessário para aplicar os módulos.
 
-Para aplicar uma configuração:
-`stow <nome-da-pasta>`
-
-Para remover uma configuração:
-`stow -D <nome-da-pasta>`
-
-## Inspiração
-
-Este modelo de organização foi inspirado no fluxo de trabalho apresentado no seguinte vídeo:
-https://www.youtube.com/watch?v=uAKmZ4Cs1c8&t=8s
+A configuração de Neovim deriva de [kickstart.nvim](https://github.com/kickstart-dotfiles/kickstart.nvim), com personalizações e [licença MIT](nvim/.config/nvim/LICENSE.md). A organização dos dotfiles foi inspirada [neste vídeo](https://www.youtube.com/watch?v=uAKmZ4Cs1c8&t=8s).

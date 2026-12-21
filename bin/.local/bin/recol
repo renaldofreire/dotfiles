@@ -26,8 +26,8 @@ if [ $EXIT_CODE -eq 0 ]; then
     fi
 
     # 2. Sincroniza instâncias ativas do Neovim via RPC pipe
-    if [ -S /tmp/nvim.pipe ] && command -v nvim >/dev/null 2>&1; then
-        nvim --server /tmp/nvim.pipe --remote-send "<ESC>:source \$MYVIMRC<CR>" >/dev/null 2>&1 || true
+    if [ -n "$XDG_RUNTIME_DIR" ] && [ -S "$XDG_RUNTIME_DIR/nvim.pipe" ] && command -v nvim >/dev/null 2>&1; then
+        nvim --server "$XDG_RUNTIME_DIR/nvim.pipe" --remote-send "<ESC>:source \$MYVIMRC<CR>" >/dev/null 2>&1 || true
     fi
 
     # 3. Sincroniza o tema do bat conforme a claridade do tema

@@ -63,8 +63,8 @@ if [ -n "$TMUX" ]; then
 fi
 
 # 5. ATUALIZAR NEOVIM
-if command -v nvim > /dev/null; then
+if [ -n "$XDG_RUNTIME_DIR" ] && [ -S "$XDG_RUNTIME_DIR/nvim.pipe" ] && command -v nvim > /dev/null; then
     # Envia comando via RPC pipe
-    nvim --server /tmp/nvim.pipe --remote-send ":Theme $NVIM_THEME<CR>" 2>/dev/null
+    nvim --server "$XDG_RUNTIME_DIR/nvim.pipe" --remote-send ":Theme $NVIM_THEME<CR>" 2>/dev/null
     echo "[✓] Neovim: Comando de troca enviado ($NVIM_THEME)"
 fi

@@ -1,51 +1,24 @@
 #!/bin/sh
-set -euo pipefail
-
-# Theme switcher for Alacritty
-~/.config/alacritty/scripts/theme_switcher.sh &
-
-# 1. Environment Variables and Authentication
-eval $(/usr/bin/gnome-keyring-daemon --start --components=pkcs11,secrets,ssh)
-export SSH_AUTH_SOCK
-
-# 2. System Services and Background Daemons
-# Kill existing instances cleanly
-for cmd in picom nm-applet caffeine; do
-    pkill -x "$cmd" 2>/dev/null || true
-done
-
-# Wait for processes to terminate
-sleep 1
-
-# Start system services
-pgrep -x lxpolkit > /dev/null || lxpolkit &
-pgrep -x picom > /dev/null || picom &
-nitrogen --restore &
-
-# Start XDG desktop portal before StatusNotifier
-pgrep -x xdg-desktop-portal-gtk > /dev/null || /usr/lib/xdg-desktop-portal-gtk &
-sleep 1
-
-# Network Manager with StatusNotifier support
-pgrep -x nm-applet > /dev/null || /usr/bin/nm-applet --sm-disable --indicator &
-
-# Other services
-pgrep -x caffeine > /dev/null || caffeine start -a &
-
-
-# easyeffects &
- 
-# 3. Instant Settings (don't background)
+export XDG_CURRENT_DESKTOP=Qtile EDITOR=nvim VISUAL=nvim
+dbus-update-activation-environment --systemd DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
+systemctl --user start --no-block xdg-desktop-portal-gtk.service xdg-desktop-portal.service
+start_once() {
+    command -v "$1" >/dev/null || return 0
+    pgrep -u "$(id -u)" -x "$1" >/dev/null || "$@" &
+}
+start_once lxpolkit
+start_once picom
+start_once nm-applet --sm-disable --indicator
+start_once dunst
+if [ -x "$HOME/.fehbg" ]; then
+    "$HOME/.fehbg" &
+elif command -v nitrogen >/dev/null && [ -f "$HOME/.config/nitrogen/bg-saved.cfg" ]; then
+    nitrogen --restore &
+fi
 xset r rate 300 50
 xset s noblank
-# DPMS managed by caffeine-ng (dpms inhibitor). # Do not set aggressive timeouts here; caffeine will inhibit DPMS when active.
-
-# Wait for system services to be ready
-sleep 2
-
-# 4. User Applications (staggered startup)
 (sleep 3 && alacritty) &
-(sleep 4 && zen-browser) &
-(sleep 5 && ~/.joplin/Joplin.AppImage) &
-(sleep 6 && strawberry) &
-(sleep 7 && dropbox start) &
+if command -v zen-browser >/dev/null; then (sleep 4 && zen-browser) & fi
+if [ -x "$HOME/.joplin/Joplin.AppImage" ]; then (sleep 5 && "$HOME/.joplin/Joplin.AppImage") & fi
+if command -v strawberry >/dev/null; then (sleep 6 && strawberry) & fi
+if command -v dropbox >/dev/null; then (sleep 7 && dropbox start) & fi

@@ -3,7 +3,7 @@
 # ==============================================================================
 typeset -U path
 path=("$HOME/.local/bin" "$HOME/.cargo/bin" "$HOME/bin" "/usr/local/bin" $path)
-export EDITOR="nvim"
+export EDITOR=nvim VISUAL=nvim
 
 # 9router
 [ -f ~/.config/secrets.env ] && source ~/.config/secrets.env
@@ -57,7 +57,11 @@ alias sudo='sudo '
 alias mux='tmuxinator'
 alias fetch='fastfetch'
 alias ports='sudo netstat -tulpn'
-alias sync-calibre='rsync -av --delete "/home/ref/calibre-local/" "/mnt/calibre-library/"'
+sync-calibre() {
+    local src="$HOME/calibre-local" dest=/mnt/calibre-library
+    [[ -d "$src" ]] && mountpoint -q -- "$dest" || { print -u2 "Confira a origem e a montagem do Calibre."; return 1; }
+    rsync -av -- "$src/" "$dest/"
+}
 
 # Eza (modern replacement for ls/tree)
 alias ls='eza --color=always --group-directories-first'
@@ -75,7 +79,6 @@ alias cdproj='cd ~/projects/'
 alias cddot='cd ~/dotfiles/'
 alias cdconf='cd ~/.config/'
 alias cdvim='cd ~/.config/nvim/'
-alias cdmedia='/run/user/1000/gvfs/smb-share:server=10.1.0.129,share=nas-media'
 
 # Git
 alias g='git'
@@ -96,14 +99,10 @@ alias fgrep='fgrep --color=auto'
 alias df='df -h'
 alias free="free -mt"
 alias pru='paru'
-alias ua-drop-caches='sudo paccache -rk3; chmod -R u+w ~/.cache/paru 2>/dev/null; paru -Sc --aur --noconfirm'
-alias ua-update-all='export TMPFILE="$(mktemp)"; \
-    sudo true; \
-    rate-mirrors --save=$TMPFILE arch --max-delay=21600 \
-      && sudo mv /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist-backup \
-      && sudo mv $TMPFILE /etc/pacman.d/mirrorlist \
-      && ua-drop-caches \
-      && paru -Syyu --noconfirm'
+alias ua-drop-caches='sudo paccache -rk3'
+ua-update-all() {
+    if (( $+commands[paru] )); then paru -Syu; else sudo pacman -Syu; fi
+}
 
 # Media (yt-dlp)
 alias yt-dlp-mp3-max='yt-dlp -x --audio-format mp3 --audio-quality 0'
@@ -119,7 +118,7 @@ alias reflect='zenta reflect'
 # ==============================================================================
 # TMUX AUTOSTART
 # ==============================================================================
-if [[ -z "$TMUX" ]] && [[ -n "$PS1" ]] && [[ "$TERM" != "linux" ]] && [[ -z "$SSH_TTY" ]]; then
+if [[ -o interactive && -t 0 ]] && (( $+commands[tmux] )) && [[ -z "$TMUX" ]] && [[ -n "$PS1" ]] && [[ "$TERM" != "linux" ]] && [[ -z "$SSH_TTY" ]]; then
     tmux attach-session -t default 2>/dev/null || tmux new-session -s default
 fi
 
@@ -147,3 +146,8 @@ source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zs
 if command -v starship >/dev/null 2>&1; then
     eval "$(starship init zsh)"
 fi
+
+cdmedia() {
+    local shares=(/run/user/$UID/gvfs/smb-share:server=*,share=nas-media(N/))
+    (( $#shares == 1 )) && cd -- "$shares[1]" || print -u2 "Monte NAS-media no Thunar."
+}

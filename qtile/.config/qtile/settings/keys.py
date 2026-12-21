@@ -46,7 +46,7 @@ keys = [
     ),
     Key([mod, "control"], "j", lazy.layout.grow_down(), desc="Grow window down"),
     Key([mod, "control"], "k", lazy.layout.grow_up(), desc="Grow window up"),
-    Key([mod], "n", lazy.spawn(os.path.expanduser("~/dotfiles/scripts/quick-notes.sh")), desc="Quick notes in Neovim"),
+    Key([mod], "n", lazy.spawn(os.path.expanduser("~/.local/bin/quick-notes")), desc="Quick notes in Neovim"),
     Key([mod, "shift"], "n", lazy.layout.normalize(), desc="Reset all window sizes"),
     Key([mod, "control"], "n", unfloat_and_normalize, desc="Reset floating window to tiled size"),
     # System

@@ -10,6 +10,8 @@ _last = None
 
 def storage_status():
     global _last
+    if not BASE.is_dir():
+        return ""
     now = time.time()
     notices = []
     try:

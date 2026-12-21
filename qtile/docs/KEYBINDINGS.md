@@ -12,7 +12,7 @@
 | `Super + d` | `rofi -show drun` | Lançador de Aplicativos (Rofi) |
 | `Super + p` | `rofi -show run` | Lançador de Comandos (Rofi) |
 | `Super + Tab` | `rofi -show window` | Alternar entre janelas abertas |
-| `Super + n` | `quick-notes.sh` | Notas rápidas no Neovim |
+| `Super + n` | `quick-notes` | Notas rápidas no Neovim |
 | `Super + Ctrl + w` | `zen-browser` | Navegador Zen Browser |
 | `Super + Ctrl + f` | `alacritty -e nnn` | Gerenciador de Arquivos nnn |
 | `Print` | `ksnip -r` | Screenshot (Seleção de área) |
@@ -107,7 +107,7 @@ Os seguintes aplicativos abrem automaticamente no **Workspace 5**:
 
 | Atalho | Comando | Descrição |
 | :--- | :--- | :--- |
-| `Super + n` | `quick-notes.sh` | Notas rápidas no Neovim |
+| `Super + n` | `quick-notes` | Notas rápidas no Neovim |
 | `Super + Shift + n` | `normalize` | Resetar todos os tamanhos |
 
 ---

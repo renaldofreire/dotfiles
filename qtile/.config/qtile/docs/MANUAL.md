@@ -32,7 +32,7 @@ A configuração segue uma arquitetura modular dentro de `~/.config/qtile/settin
 | **`Super + d`** | `rofi -show drun` | Menu de aplicativos (Rofi) |
 | **`Super + p`** | `rofi -show run` | Menu de comandos do sistema (Rofi) |
 | **`Super + Tab`** | `rofi -show window` | Alternador visual de janelas abertas |
-| **`Super + n`** | `~/dotfiles/scripts/quick-notes.sh` | Abre o sistema de notas rápidas no Neovim |
+| **`Super + n`** | `~/.local/bin/quick-notes` | Abre o sistema de notas rápidas no Neovim |
 | **`Super + Ctrl + w`** | `zen-browser` | Abre o navegador Zen Browser |
 | **`Super + Ctrl + f`** | `alacritty -e nnn` | Abre o gerenciador de arquivos `nnn` no Alacritty |
 | **`Print`** | `ksnip -r` | Captura de tela com seleção de área via Ksnip |
@@ -174,11 +174,6 @@ A barra superior possui altura de 22px com cantos arredondados (`qtile-extras`) 
 
 ## 🔄 Fluxo de Autostart (`scripts/autostart.sh`)
 
-Na inicialização do Qtile, o script realiza as seguintes etapas em ordem:
+O Qtile exporta o ambiente gráfico para D-Bus e systemd, solicita o portal GTK e inicia lxpolkit, Picom, nm-applet e Dunst se necessário. O chaveiro fica a cargo da sessão de login.
 
-1. Ativa o `gnome-keyring-daemon` para gerenciamento de senhas e chaves SSH.
-2. Finaliza processos antigos (`picom`, `nm-applet`, `light-locker`, `caffeine`).
-3. Inicia compositor de transparência (`picom`), gerenciador de atalhos (`sxhkd`), bloqueador de tela (`light-locker`) e papéis de parede (`nitrogen`).
-4. Ativa o portal XDG GTK e o `nm-applet` para a barra de status.
-5. Configura a taxa de repetição do teclado (`xset r rate 300 50`).
-6. Inicia os aplicativos do usuário de forma escalonada (`Alacritty`, `Zen Browser`, `Joplin`, `Strawberry`, `Dropbox`).
+O script usa o papel de parede salvo pelo feh ou pelo Nitrogen, ajusta o teclado e inicia Alacritty. Zen Browser, Joplin, Strawberry e Dropbox dependem de instalação prévia. O monitor de armazenamento só exibe dados se o serviço externo mantiver /var/lib/arch-protecao.
